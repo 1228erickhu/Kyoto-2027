@@ -1712,8 +1712,9 @@ body[data-sec="itinerary"] .nb-fab{display:flex !important;}
 .tp-def{display:inline-flex;align-items:center;height:18px;padding:0 6px;margin-right:5px;border-radius:999px;background:#E3DEFF;color:#3E2FA8;font-size:10.5px;font-weight:800;vertical-align:1px;}
 
 /* ══ 2026-11 直覺版：日期兩排、行程合一、少按鈕 ══ */
-.cv-dates{display:grid !important;grid-template-columns:repeat(6,1fr);gap:6px;overflow:visible;padding:8px 12px 10px;}
-.cv-date{width:auto !important;min-height:52px;padding:6px 0;border-radius:14px;justify-content:center;}
+.cv-dates{display:flex !important;gap:6px;overflow-x:auto;overflow-y:visible;padding:12px 12px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;}
+.cv-dates::-webkit-scrollbar{display:none;}
+.cv-date{flex:0 0 auto;width:60px !important;min-height:52px;padding:6px 0;border-radius:14px;justify-content:center;scroll-snap-align:start;}
 .cv-dates > .cv-date:first-child,.cv-dates > .cv-date:last-child{margin:0;}
 .cv-day{display:none;}
 .cv-date b{font-size:17px;}
@@ -1746,6 +1747,16 @@ body[data-sec="itinerary"] .nb-fab{display:flex !important;}
 .cv-date,.fnav-btn{transition:transform .12s ease-out;will-change:transform;}
 .cv-date{transform-origin:center center;}
 .fnav-btn{transform-origin:center bottom;position:relative;}
+
+/* ══ 2026-12-10 版面修正（Layout only）══
+   1. 底部固定導覽（.fnav）+ 附近 FAB 會蓋住捲到底的內容：把主內容與
+      被搬進旅途助手分頁的子區塊（.tl-sub，原本 padding:0）底部都墊高，
+      含 safe-area-inset-bottom，確保最後一項與按鈕點得到。
+   2. 日期列改橫向滑動後，篩選列維持橫滑不被切掉。 */
+.section{padding-bottom:calc(170px + env(safe-area-inset-bottom)) !important;}
+.tl-sub{padding-bottom:calc(170px + env(safe-area-inset-bottom)) !important;}
+html{scroll-padding-bottom:calc(170px + env(safe-area-inset-bottom));}
+.pk-cats,.pk-regions{-webkit-overflow-scrolling:touch;}
 </style>
 <script src="icons.js"></script>
 <script src="covers.js"></script>
@@ -3235,7 +3246,7 @@ function cvRenderDates(){
   const box=document.getElementById('cv-dates'); if(!box) return;
   const today=jstNow().iso;
   box.innerHTML=TP_DATES.map((d,i)=>{const k=(tpPlans[d]||[]).length;
-    return `<button class="cv-date ${d===tpSel?'active':''} ${d===today?'today':''}" style="--tint:${CV_TINTS[i%CV_TINTS.length]}" onclick="cvSelect(${i})">
+    return `<button class="cv-date ${d===tpSel?'active':''} ${d===today?'today':''}" style="--tint:${CV_TINTS[i%CV_TINTS.length]}" title="景點＋美食 ${k} 個（交通／住宿不計）" onclick="cvSelect(${i})">
       <span class="cv-wd">${d===today?'今天':'週'+WD[tpWd(d)]}</span><b>${tpMD(d)}</b><span class="cv-day">DAY ${i+1}</span>${k?`<i class="cv-dot">${k}</i>`:''}</button>`;}).join('');
 }
 function cvSelect(i){
@@ -3436,7 +3447,7 @@ function tpDragEnd(e){
 // ══ 附近想去的地方（GPS）══
 // 位置：地點有 lat/lng 就用；沒有就用所屬商圈的大概位置（誤差數百公尺～1 公里）
 const NB_FOOD=['美食','甜點','咖啡','咖啡甜點','麵包甜點','咖啡美食'];
-let nbState={open:false,pos:null,err:'',dist:1000,food:false,openOnly:false,loading:false};
+let nbState={open:false,pos:null,err:'',dist:1000,food:false,openOnly:false,loading:false,fallback:false};
 function pkPos(r,x){ if(pkNum(x.lat)!==null&&pkNum(x.lng)!==null) return {p:[+x.lat,+x.lng],exact:true};
   const z=(TP_ZONE_POS[r]||{})[tpZoneKey(x.zone)]; return z?{p:z,exact:false}:null; }
 function nbOpen(){nbState.open=true;document.getElementById('nb-overlay').classList.add('open');document.body.style.overflow='hidden';nbRender();nbLocate();}
@@ -3444,11 +3455,11 @@ function nbClose(){nbState.open=false;document.getElementById('nb-overlay').clas
 function nbToggle(k){if(k==='food')nbState.food=!nbState.food; else nbState.openOnly=!nbState.openOnly; nbRender();}
 function nbSetDist(d){nbState.dist=d;nbRender();}
 function nbLocate(){
-  if(window.__nbPos){nbState.pos=window.__nbPos;nbState.err='';nbRender();return;}
-  if(!navigator.geolocation){nbState.err='這個瀏覽器不支援定位。';nbRender();return;}
-  nbState.loading=true;nbState.err='';nbRender();
-  navigator.geolocation.getCurrentPosition(p=>{nbState.loading=false;nbState.pos=[p.coords.latitude,p.coords.longitude];nbRender();},
-    e=>{nbState.loading=false;nbState.err=e.code===1?'沒有定位權限：請到手機的「設定」允許瀏覽器使用位置，再按「重新定位」。':'暫時抓不到位置，請到室外或稍後按「重新定位」。';nbRender();},
+  if(window.__nbPos){nbState.pos=window.__nbPos;nbState.err='';nbState.fallback=false;nbRender();return;}
+  if(!navigator.geolocation){nbState.pos=TP_REGION_POS.kyoto.slice();nbState.err='';nbState.fallback=true;nbRender();return;}
+  nbState.loading=true;nbState.err='';nbState.fallback=false;nbRender();
+  navigator.geolocation.getCurrentPosition(p=>{nbState.loading=false;nbState.pos=[p.coords.latitude,p.coords.longitude];nbState.fallback=false;nbRender();},
+    e=>{nbState.loading=false;nbState.pos=TP_REGION_POS.kyoto.slice();nbState.err='';nbState.fallback=true;nbRender();},
     {enableHighAccuracy:true,timeout:12000,maximumAge:60000});
 }
 function nbFmt(km){return km<1?Math.round(km*1000/10)*10+' m':km.toFixed(km<10?1:0)+' km';}
@@ -3460,7 +3471,7 @@ function nbRender(){
   const st=document.getElementById('nb-status'), list=document.getElementById('nb-list');
   if(nbState.loading){st.innerHTML=`${ic('loader')}定位中…`;list.innerHTML='';return;}
   if(nbState.err){st.innerHTML=`<span class="nb-err">${nbState.err}</span>`;list.innerHTML='';return;}
-  if(!nbState.pos){st.textContent='';list.innerHTML='';return;}
+  if(!nbState.pos){nbState.pos=TP_REGION_POS.kyoto.slice();nbState.fallback=true;}
   const iso=jstNow().iso, ref=TP_DATES.includes(iso)?iso:tpSel;
   let all=[];
   PK_REGIONS.forEach(([r])=>(pkData[r]||[]).forEach(x=>{const ps=pkPos(r,x); if(!ps) return; all.push({r,x,km:tpKm(nbState.pos,ps.p),exact:ps.exact});}));
@@ -3470,7 +3481,7 @@ function nbRender(){
   let noHrs=0;
   if(nbState.openOnly){res=res.filter(o=>{const s=hrsStatus(o.x,iso); if(!s){noHrs++;return false;} return s.k==='open'||s.k==='soon';});}
   const near=all[0];
-  st.innerHTML=`${ic('map-pin')}${res.length?`找到 ${res.length} 個地點`:'範圍內沒有符合的地點'}・距離依商圈位置估算${noHrs?`・${noHrs} 個沒有營業時間資料，已略過`:''}`;
+  st.innerHTML=`${nbState.fallback?'未取得定位，以京都市區為中心・':''}${ic('map-pin')}${res.length?`找到 ${res.length} 個地點`:'範圍內沒有符合的地點'}・距離依商圈位置估算${noHrs?`・${noHrs} 個沒有營業時間資料，已略過`:''}`;
   if(!res.length){
     list.innerHTML=near?`<div class="nb-empty">最近的想去的地方地點是「${pkEsc(near.x.name)}」（${TP_REGION_NAME[near.r]}・${pkEsc(near.x.zone||'')}），直線約 ${nbFmt(near.km)}。<br>可以放寬距離或關掉篩選。</div>`:'<div class="nb-empty">名單裡沒有可以計算位置的地點。</div>';
     return;
