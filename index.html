@@ -1922,7 +1922,7 @@ html{scroll-padding-bottom:calc(170px + env(safe-area-inset-bottom));}
       <div class="move-step"><span class="move-t">1/24 晚</span><i data-lucide="package" class="ic"></i><span>飯店櫃台用宅急便寄大件行李到名古屋飯店</span></div>
       <div class="move-step"><span class="move-t">11:00</span><i data-lucide="door-open" class="ic"></i><span>三條格拉斯麗 退房</span></div>
       <div class="move-step"><span class="move-t">約 35 分</span><i data-lucide="train-front" class="ic"></i><span>京都站 のぞみ 新幹線 → 名古屋站（建議買指定席）</span></div>
-      <div class="move-step"><span class="move-t">15:00</span><i data-lucide="hotel" class="ic"></i><span>名古屋飯店 Check-in</span></div>
+      <div class="move-step"><span class="move-t">15:00</span><i data-lucide="hotel" class="ic"></i><span>Comfort Hotel 名古屋新幹線口 Check-in</span></div>
     </div>
   </div>
 
@@ -1944,7 +1944,7 @@ html{scroll-padding-bottom:calc(170px + env(safe-area-inset-bottom));}
       <li>三條一帶餐廳選擇豐富，晚餐不用跑遠</li>
       <li>1月京都氣溫約2–10°C，睡前記得開暖氣</li>
       <li>DAY5 天橋立包車回來可能較晚，入住時確認門禁</li>
-      <li>名古屋飯店選名古屋站附近：搭あおなみ線去樂高、名鐵去機場都方便</li>
+      <li>Comfort Hotel 在名古屋站太閤通口旁：搭あおなみ線去樂高、名鐵去機場都方便</li>
     </ul>
   </div>
   </div>
@@ -2184,9 +2184,9 @@ const days=[
     {time:'',type:'spot',title:'北野天滿宮',note:'學問之神'},
   ]},
   {label:'DAY 8',date:'1/25 一',badge:'大移動日',title:'京都→名古屋',area:'京都 → 名古屋',items:[
-    {time:'11:00',type:'hotel',title:'三條格拉斯麗酒店 退房',note:'11:00 前退房。大件行李建議前一晚（1/24）在飯店櫃台用宅急便寄到名古屋飯店，隔天就能收到'},
+    {time:'11:00',type:'hotel',title:'三條格拉斯麗酒店 退房',note:'11:00 前退房。大件行李建議前一晚（1/24）在飯店櫃台用宅急便寄到Comfort Hotel 名古屋新幹線口，隔天就能收到'},
     {time:'',type:'transport',title:'搭新幹線前往名古屋',note:'京都站搭 のぞみ，京都→名古屋約 35 分鐘。全家 6 人建議先買好指定席'},
-    {time:'15:00',type:'hotel',title:'名古屋飯店 Check-in',note:'名古屋飯店資訊待補'},
+    {time:'15:00',type:'hotel',title:'Comfort Hotel 名古屋新幹線口 Check-in',note:'Comfort Hotel 名古屋新幹線口'},
     {time:'',type:'spot',title:'名古屋車站',note:'車站周邊逛街、地下街'},
     {time:'',type:'spot',title:'科學博物館',rating:{google:4.5,tabelog:null},note:'名古屋市科學館，世界最大級天象儀',warn:'每週一休館，1/25（一）去不了。可改到 1/26（二）'},
   ]},
@@ -2962,7 +2962,7 @@ function pkReset(){
 }
 // ══ 飯店錨點、今天的行程、情境篩選 ══
 const BASE_KYOTO={k:'kyoto',name:'京都',regions:['kyoto','uji','nara','kobe','osaka'],hotel:'三條格拉斯麗酒店',of:7,first:0};
-const BASE_NAGOYA={k:'nagoya',name:'名古屋',regions:['nagoya'],hotel:'名古屋飯店（待補）',of:3,first:7};
+const BASE_NAGOYA={k:'nagoya',name:'名古屋',regions:['nagoya'],hotel:'Comfort Hotel 名古屋新幹線口',of:3,first:7};
 function baseOf(iso){return iso<='2027-01-24'?BASE_KYOTO:BASE_NAGOYA;}
 const MOODS=[['all','全部','layout-grid'],['rain','雨天備案','umbrella'],['rest','腳痠休息','coffee'],['night','夜間/夜景','moon-star'],['shop','採購購物','shopping-bag'],['top','高分名店','star']];
 var moodSel=(()=>{try{return localStorage.getItem('japan2027-mood')||'all';}catch(e){return 'all';}})();
@@ -3039,8 +3039,8 @@ function itBannerRender(){
   const B={
     '2027-01-18':{c:'arrive',icn:'plane-landing',t:'抵達日',s:[['08:45','台中 RMQ 出發（JX306）'],['12:30','抵達神戶機場 UKB'],['15:00','京都・三條格拉斯麗 Check-in']]},
     '2027-01-24':{c:'prep',icn:'package',t:'明天大移動・今晚準備',s:[['今晚','飯店櫃台用宅急便寄大件行李到名古屋飯店'],['睡前','整理隨身行李，確認新幹線車票']]},
-    '2027-01-25':{c:'move',icn:'train-front',t:'大移動日・京都 → 名古屋',s:[['11:00 前','三條格拉斯麗 退房'],['約 35 分','京都站搭のぞみ → 名古屋站（指定席 ¥5,910）'],['15:00','名古屋飯店 Check-in']]},
-    '2027-01-28':{c:'leave',icn:'plane-takeoff',t:'離境日',s:[['上午','名古屋飯店退房，行李寄放'],['18:00 前','到中部國際機場（名鐵ミュースカイ約 28 分）'],['21:20','JX839 起飛 → 23:25 桃園']]}
+    '2027-01-25':{c:'move',icn:'train-front',t:'大移動日・京都 → 名古屋',s:[['11:00 前','三條格拉斯麗 退房'],['約 35 分','京都站搭のぞみ → 名古屋站（指定席 ¥5,910）'],['15:00','Comfort Hotel 名古屋新幹線口 Check-in']]},
+    '2027-01-28':{c:'leave',icn:'plane-takeoff',t:'離境日',s:[['上午','Comfort Hotel 退房，行李寄放'],['18:00 前','到中部國際機場（名鐵ミュースカイ約 28 分）'],['21:20','JX839 起飛 → 23:25 桃園']]}
   }[tpSel];
   el.innerHTML=B?`<div class="it-banner ${B.c}"><div class="it-b-head">${ic(B.icn)}<b>${B.t}</b>${B.c==='move'?`<button onclick="goSec('transport')">交通資訊 ${ic('chevron-right')}</button>`:''}</div>${B.s.map(([a,b])=>`<div class="it-b-row"><span>${a}</span><p>${b}</p></div>`).join('')}</div>`:'';
 }
