@@ -2877,7 +2877,7 @@ function pkCard(x){
       </div>
       <div class="pk-actions">
         <a class="pk-nav" href="https://www.google.com/maps/search/?api=1&query=${mq}" target="_blank" rel="noopener" aria-label="Google 導航">${ic('map-pin')}<span>導航</span></a>
-        ${x.link?`<a class="pk-nav" style="flex:0 0 auto;padding:0 12px;background:#C2607E;border-color:#C2607E" href="${pkEsc(x.link)}" target="_blank" rel="noopener" aria-label="IG 短影音">${ic('instagram')}<span>短影音</span></a>`:''}
+        ${x.link?`<a class="pk-nav" style="flex:0 0 44px;padding:0;background:linear-gradient(45deg,#F9CE34,#EE2A7B,#6228D7);border:none" href="${pkEsc(x.link)}" target="_blank" rel="noopener" aria-label="IG 短影音" title="IG 短影音">${ic('instagram')}</a>`:''}
         <button class="pk-today ${added?'on':''}" onclick="tpToggle('${pkRegion}','${id}')" aria-label="加入今天的行程">${added?ic('check'):ic('plus')}<span>${added?'已加入':'加入'}</span></button>
       </div>
     </div>
