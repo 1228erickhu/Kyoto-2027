@@ -1281,6 +1281,8 @@ nav{background:rgba(253,251,247,.88);border-bottom:1px solid var(--border);}
 .pk-actions{display:flex;gap:6px;margin:10px 0 0 !important;}
 .pk-actions .pk-nav,.pk-actions .pk-visit,.pk-actions .pk-today{height:38px;border-radius:14px;font-size:12.5px;gap:2px;}
 .pk-actions .pk-nav{flex:1.25;background:var(--ink);border:none;color:#fff;}
+.pk-actions .pk-ig{flex:0 0 44px !important;padding:0;background:linear-gradient(45deg,#F9CE34,#EE2A7B,#6228D7) !important;border:none;color:#fff !important;}
+.pk-actions .pk-ig svg{width:20px;height:20px;}
 .pk-actions .pk-visit{flex:0 0 38px;padding:0;background:#FFF0F4;border:none;color:#D4728A;}
 .pk-actions .pk-visit.on{background:#E3F5EC;color:#2F8A5E;}
 .pk-actions .pk-today{flex:1;background:var(--accent-soft);border:none;color:var(--accent-ink);}
@@ -2877,7 +2879,7 @@ function pkCard(x){
       </div>
       <div class="pk-actions">
         <a class="pk-nav" href="https://www.google.com/maps/search/?api=1&query=${mq}" target="_blank" rel="noopener" aria-label="Google 導航">${ic('map-pin')}<span>導航</span></a>
-        ${x.link?`<a class="pk-nav" style="flex:0 0 44px;padding:0;background:linear-gradient(45deg,#F9CE34,#EE2A7B,#6228D7);border:none" href="${pkEsc(x.link)}" target="_blank" rel="noopener" aria-label="IG 短影音" title="IG 短影音">${ic('instagram')}</a>`:''}
+        ${x.link?`<a class="pk-nav pk-ig" href="${pkEsc(x.link)}" target="_blank" rel="noopener" aria-label="IG 短影音" title="IG 短影音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>`:''}
         <button class="pk-today ${added?'on':''}" onclick="tpToggle('${pkRegion}','${id}')" aria-label="加入今天的行程">${added?ic('check'):ic('plus')}<span>${added?'已加入':'加入'}</span></button>
       </div>
     </div>
