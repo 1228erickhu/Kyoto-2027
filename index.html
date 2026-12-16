@@ -3647,7 +3647,18 @@ if(window.lucide) lucide.createIcons({attrs:{'stroke-width':1.75}});
 <script>
 // ── 離線功能（PWA）：需要和 index.html 放在同一層的 sw.js ──
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  let swReloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(swReloaded||!navigator.serviceWorker.controller) return;
+    swReloaded=true; location.reload();
+  });
+  window.addEventListener('load',async()=>{
+    try{
+      const reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+      await reg.update();
+      document.addEventListener('visibilitychange',()=>{ if(!document.hidden) reg.update().catch(()=>{}); });
+    }catch(e){}
+  });
 }
 </script>
 </body>
