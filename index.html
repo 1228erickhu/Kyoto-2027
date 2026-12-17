@@ -1947,7 +1947,7 @@ html{scroll-padding-bottom:calc(170px + env(safe-area-inset-bottom));}
     <div class="hotel-info">
       <div class="ic-line"><i data-lucide="map-pin" class="ic"></i>愛知縣名古屋市</div>
       <div class="ic-line"><i data-lucide="train-front-tunnel" class="ic"></i>名古屋站太閤通口步行約 8 分鐘</div>
-      <div class="ic-line"><i data-lucide="luggage" class="ic"></i>1/28 退房後可否寄放行李（晚上 21:20 的班機）：待確認</div>
+      <div class="ic-line"><i data-lucide="luggage" class="ic"></i>1/28 退房後可否寄放行李（晚上 19:40 的班機）：待確認</div>
     </div>
     <div class="hotel-badge"><i data-lucide="check" class="ic"></i>已訂・記得帶確認信</div>
   </div>
@@ -1973,7 +1973,7 @@ html{scroll-padding-bottom:calc(170px + env(safe-area-inset-bottom));}
   <div class="flt-card">
     <div class="flt-top"><span class="flt-tag">去程</span><span class="flt-no">JX306</span><span class="flt-date">2027/1/18（一）</span></div>
     <div class="flt-route">
-      <div class="flt-pt"><div class="flt-time">08:45</div><div class="flt-code">RMQ</div><div class="flt-city">台中</div></div>
+      <div class="flt-pt"><div class="flt-time">09:00</div><div class="flt-code">RMQ</div><div class="flt-city">台中</div></div>
       <div class="flt-line"><i data-lucide="plane" class="ic"></i><span>約 2 小時 45 分</span></div>
       <div class="flt-pt r"><div class="flt-time">12:30</div><div class="flt-code">UKB</div><div class="flt-city">神戶</div></div>
     </div>
@@ -1982,11 +1982,11 @@ html{scroll-padding-bottom:calc(170px + env(safe-area-inset-bottom));}
   <div class="flt-card">
     <div class="flt-top"><span class="flt-tag">回程</span><span class="flt-no">JX839</span><span class="flt-date">2027/1/28（四）</span></div>
     <div class="flt-route">
-      <div class="flt-pt"><div class="flt-time">21:20</div><div class="flt-code">NGO</div><div class="flt-city">名古屋中部</div></div>
+      <div class="flt-pt"><div class="flt-time">19:40</div><div class="flt-code">NGO</div><div class="flt-city">名古屋中部</div></div>
       <div class="flt-line"><i data-lucide="plane" class="ic"></i><span>約 3 小時 05 分</span></div>
-      <div class="flt-pt r"><div class="flt-time">23:25</div><div class="flt-code">TPE</div><div class="flt-city">桃園</div></div>
+      <div class="flt-pt r"><div class="flt-time">22:15</div><div class="flt-code">TPE</div><div class="flt-city">桃園</div></div>
     </div>
-    <div class="flt-note"><i data-lucide="info" class="ic"></i>建議 18:00 前到中部國際機場；名鐵ミュースカイ 名古屋→機場約 28 分</div>
+    <div class="flt-note"><i data-lucide="info" class="ic"></i>建議 16:40 前到中部國際機場；名鐵ミュースカイ 名古屋→機場約 28 分</div>
   </div>
 
   <div id="transport-list"></div>
@@ -2120,7 +2120,7 @@ const ic=(n,cls='')=>`<i data-lucide="${n}" class="ic${cls?' '+cls:''}"></i>`;
 
 const days=[
   {label:'DAY 1',date:'1/18 一',title:'抵達神戶→京都',area:'台中 → 神戶 → 京都',items:[
-    {time:'08:45',type:'transport',title:'台中出發 JX306',note:'08:45 台中 RMQ → 12:30 神戶 UKB'},
+    {time:'09:00',type:'transport',title:'台中出發 JX306',note:'09:00 台中 RMQ → 12:30 神戶 UKB（日本時間）'},
     {time:'12:30',type:'transport',title:'抵達神戶機場',note:'辦理入境手續、領取行李'},
     {time:'13:30',type:'transport',title:'神戶→京都',note:'搭電車或高速巴士前往京都市區，約 1.5 小時'},
     {time:'15:30',type:'hotel',title:'Check-in 三條格拉斯麗酒店',note:'15:00 起可 Check-in，烏丸御池站步行 5 分鐘',isHighlight:true},
@@ -2214,10 +2214,10 @@ const days=[
   ]},
   {label:'DAY 11',date:'1/28 四',title:'回國',area:'名古屋 → 桃園',items:[
     {time:'',type:'spot',title:'名古屋市區',note:'早上輕鬆逛街、最後採購'},
-    {time:'15:00',type:'transport',title:'前往中部國際機場（NGO）',note:'名鐵特急 ミュースカイ，名古屋→中部機場約 28 分鐘'},
-    {time:'18:00',type:'transport',title:'機場報到',note:'星宇航空 JX839，建議提早 3 小時報到'},
-    {time:'21:20',type:'transport',title:'JX839 啟程返台',note:'21:20 名古屋 NGO 出發',isHighlight:true},
-    {time:'23:25',type:'transport',title:'抵達桃園機場',note:'23:25 TPE 落地，旅行圓滿結束'},
+    {time:'16:10',type:'transport',title:'前往中部國際機場（NGO）',note:'名鐵特急 ミュースカイ，名古屋→中部機場約 28 分鐘'},
+    {time:'16:40',type:'transport',title:'機場報到・退稅',note:'星宇航空 JX839 19:40 起飛，建議提早 3 小時到機場，先掃護照退稅再報到託運'},
+    {time:'19:40',type:'transport',title:'JX839 啟程返台',note:'19:40 名古屋 NGO 出發（日本時間）',isHighlight:true},
+    {time:'22:15',type:'transport',title:'抵達桃園機場',note:'22:15 TPE 落地（台灣時間），旅行圓滿結束'},
   ]},
 ];;
 
@@ -2367,7 +2367,7 @@ const reminders=[
   {type:'day',dayIndex:3,icon:'landmark',title:'東寺弘法市集',note:'今天是初弘法！人很多，建議一早先去東寺，再往東山。三十三間堂冬季較早關門。',tag:'ok'},
   {type:'day',dayIndex:5,icon:'flame',title:'若草山燒山祭',note:'今晚是奈良燒山祭！整座山點火，記得提早佔位，帶厚外套禦寒。',tag:'urgent'},
   {type:'day',dayIndex:4,icon:'snowflake',title:'天橋立 可能下雪',note:'今天是 Klook 包車去天橋立，可能會下雪！穿防滑鞋，攜帶暖暖包。',tag:'urgent'},
-  {type:'day',dayIndex:10,icon:'plane-takeoff',title:'今日回台！退房前準備',note:'21:20 JX839 從中部國際機場起飛，最晚 18:00 前到機場報到。',tag:'urgent'},
+  {type:'day',dayIndex:10,icon:'plane-takeoff',title:'今日回台！退房前準備',note:'19:40 JX839 從中部國際機場起飛，最晚 16:40 前到機場報到退稅。',tag:'urgent'},
   // 天氣/注意
   {type:'weather',icon:'thermometer',title:'京都1月氣溫提醒',note:'京都1月氣溫約 2–10°C，早晚很冷。保暖內搭、手套、圍巾都帶好！',tag:'info'},
   {type:'weather',icon:'hand',title:'手套可在錦市場購買',note:'DAY1 抵達後可到錦市場補買手套，種類多又便宜。',tag:'ok'},
@@ -3076,10 +3076,10 @@ function itBaseRender(){
 function itBannerRender(){
   const el=document.getElementById('it-banner'); if(!el) return;
   const B={
-    '2027-01-18':{c:'arrive',icn:'plane-landing',t:'抵達日',s:[['08:45','台中 RMQ 出發（JX306）'],['12:30','抵達神戶機場 UKB'],['15:00','京都・三條格拉斯麗 Check-in']]},
+    '2027-01-18':{c:'arrive',icn:'plane-landing',t:'抵達日',s:[['09:00','台中 RMQ 出發（JX306）'],['12:30','抵達神戶機場 UKB'],['15:00','京都・三條格拉斯麗 Check-in']]},
     '2027-01-24':{c:'prep',icn:'package',t:'明天大移動・今晚準備',s:[['今晚','飯店櫃台用宅急便寄大件行李到 Comfort Hotel 名古屋新幹線口'],['睡前','整理隨身行李，確認新幹線車票']]},
     '2027-01-25':{c:'move',icn:'train-front',t:'大移動日・京都 → 名古屋',s:[['11:00 前','三條格拉斯麗 退房'],['約 35 分','京都站搭のぞみ → 名古屋站（指定席 ¥5,910）'],['15:00','Comfort Hotel 名古屋新幹線口 Check-in']]},
-    '2027-01-28':{c:'leave',icn:'plane-takeoff',t:'離境日',s:[['上午','Comfort Hotel 退房，行李寄放'],['18:00 前','到中部國際機場（名鐵ミュースカイ約 28 分）'],['21:20','JX839 起飛 → 23:25 桃園']]}
+    '2027-01-28':{c:'leave',icn:'plane-takeoff',t:'離境日',s:[['上午','Comfort Hotel 退房，行李寄放'],['16:40 前','到中部國際機場報到退稅（名鐵ミュースカイ約 28 分）'],['19:40','JX839 起飛 → 22:15 桃園']]}
   }[tpSel];
   el.innerHTML=B?`<div class="it-banner ${B.c}"><div class="it-b-head">${ic(B.icn)}<b>${B.t}</b>${B.c==='move'?`<button onclick="goSec('transport')">交通資訊 ${ic('chevron-right')}</button>`:''}</div>${B.s.map(([a,b])=>`<div class="it-b-row"><span>${a}</span><p>${b}</p></div>`).join('')}</div>`:'';
 }
